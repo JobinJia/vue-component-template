@@ -1,6 +1,7 @@
+import vueJsx from '@vitejs/plugin-vue-jsx'
 import { defineConfig } from 'tsdown'
 import vue from 'unplugin-vue/rolldown'
-import { buildCSS } from './scripts/build-css'
+import { buildCSS } from './scripts/build-css.ts'
 
 export default defineConfig([
   {
@@ -11,7 +12,7 @@ export default defineConfig([
     clean: false,
     external: ['vue'],
     unbundle: true,
-    plugins: [vue({ isProduction: true })],
+    plugins: [vue({ isProduction: true }), vueJsx()],
     dts: {
       vue: true,
       sourcemap: true,
